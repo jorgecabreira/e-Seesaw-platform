@@ -1,0 +1,4 @@
+Hostname,hc05mac,hc05name,mlxsec,dropsxsec
+piz-ecg1,00:00:00:00:00:00,HC05-pizecg1,1,20
+FILL ACCORDINGLY
+

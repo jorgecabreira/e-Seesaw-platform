@@ -1,0 +1,50 @@
+==== How to setup a brand new HC-05 Bluetooth module ====
+
+1// Wire the Arduino to the HC-05 as follows:
+
+HC05   ARDUINO
+KEY -> 3V (this cable is not sketch in the electronic diagram)
+VCC -> 5V
+GND -> GND
+TXD -> 10
+RXT -> 11
+
+// In this way you enter setup MODE. Needed to communicate with the HC-05 module
+
+2 // Connect the Arduino to the PC you must have the Arduino IDE program installed in your computer before you proceed with the following steps
+
+3 // Open the following file using the Arduino IDE: /Arduino/HC-05_Setup/HC-05_Setup.ino
+
+4 // Select your board USB port in the Arduino IDE
+
+5 // Upload the HC-05_Setup.ino code to the Arduino
+
+6 // Open the serial monitor. Remember to set the baudrate at 9600 and Both NL & CR
+
+7 // Type "AT" to check whether the communication with the HC-05 is successful. You 
+should be getting "OK" as reply. It can happen that response is appended with the time the response is sent, e.g. 11:34:13.572 -> OK. This is nothing to worry about.
+
+8 // All possible commands are described under /Arduino/HC-05_AT_CommandSet.pdf
+
+// Change default values
+9 // Change the name to the specific computer to which the module will belong, e.g. piz-ecg1 = HC05-pizecg1
+AT+NAME=newName
+
+10 // Inquire device name
+AT+NAME?
+
+11 // Change baudrate to 115200
+AT+UART=115200,0,0
+
+12 // Inquire baudrate
+AT+UART?
+
+13// Once done disconnect the KEY cable from the HC-05 and proceed with bluetooth pairing testing
+
+===== Upload the real working code to the Arduino =====
+
+1 // Once the setup is done open the following code using the Arduino IDE: /Arduino/clientButton
+
+2 // Press upload
+
+3 // Disconnect Arduino. You are ready to go!
